@@ -21,26 +21,25 @@ I) To create a mini educational game
  *There will be 6 buttons with different colors. Each button has either a number, a letter or a tune sound. Each sound comes out randomly after touched by the child.             
 
 --------------------------------------------------------------------------------------------------------------------------
-II) To create a liquor portable proof reader
+II) To create a mini storage with a sensor
 
 *Who's it for? 
-  *Adults 21 & over
+  *Any age
 
 *What's it for?
- *To be able to know the amount of proof a cocktail mix has.
+ *To be able to store any valuable items (mini size)
 
 *When will it be used?
- *When some
-One who has a cocktail drink wants to know how strong a drink is made
+ *Whenever the user has something to store or take out from storage
 
 *Why does it need to exist?
- *For adults to know if the drink will give them the buzz they want, or beyond what they asked for
+ *For storage and safe keeping 
 
 *Where will it be used?
- *Wherever liquor is provided
+ *Anywhere it can be kept for storing
 
 *How does it work?
- *Pouring a mixed cocktail, or straight shot, into the reader to calculate the amount of total of proof.
+ *The user will wave there hands over the built in sensor to trigger the lock to unlock and open. Allowing them to store whatever they want, and closing it back by waving their bands over the sensor again.
 
 --------------------------------------------------------------------------------------------------------------------------
 III) To create a moneymaker machine
