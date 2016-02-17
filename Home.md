@@ -1,4 +1,5 @@
 Welcome to the MTEC2250 wiki!
+
 [Ideas](https://github.com/sparedes9/MTEC2250/wiki/Ideas)
 
 [Week 1](https://github.com/sparedes9/MTEC2250/wiki/Week-1-Assignment)
