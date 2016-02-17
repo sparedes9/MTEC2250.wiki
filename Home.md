@@ -1,1 +1,4 @@
 Welcome to the MTEC2250 wiki!
+
+
+[Week 2](https://github.com/sparedes9/MTEC2250/wiki/Week-2-Assignment)
