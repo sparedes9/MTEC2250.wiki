@@ -1,3 +1,5 @@
+Videos to help me get an idea for modeling, designing, and measuring
+
 [See through Design](https://www.youtube.com/watch?v=31FhwVgJDQk)
 
 [Drawers Design](https://www.youtube.com/watch?v=iLb_ma6CwO8)
