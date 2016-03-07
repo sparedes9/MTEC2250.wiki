@@ -9,3 +9,7 @@ Welcome to the MTEC2250 wiki!
 [Week 3](https://github.com/sparedes9/MTEC2250/wiki/Week-3-Assignment)
 
 [Week 4](https://github.com/sparedes9/MTEC2250/wiki/Week-4-Assignment)
+
+[Week 5](https://github.com/sparedes9/MTEC2250/wiki/Week-5-Assignment)
+
+[Week 6](https://github.com/sparedes9/MTEC2250/wiki/Week-6-Assignment)
