@@ -29,8 +29,7 @@ CODE: <b>LED STOP LIGHT</b>
                    digitalWrite(led2, HIGH);  // turn the LED on (HIGH is the voltage level)
                    delay(delayTime);
 
-               // wait for a second
-               }//END COD
+               }//END CODE
 
 CODE: <b>LED & BUTTON PRESS</b>
 
@@ -43,21 +42,21 @@ CODE: <b>LED & BUTTON PRESS</b>
                 // put your setup code here, to run once:
                    pinMode(ledPin, OUTPUT);
                    pinMode(switchPin, INPUT);
-                   Serial.begin(9600);
+                   Serial.begin(9600);                    //Serial read will begin at 9600 BAUD
                 }
 
                 void loop() {
                 // put your main code here, to run repeatedly:
-                //digitalWrite(ledPin, HIGH);
-                   switchRead = digitalRead(switchPin);
-                   Serial.println(switchRead);
+                //digitalWrite(ledPin, HIGH);            //Begin with the LED ON automatically
+                   switchRead = digitalRead(switchPin);  
+                   Serial.println(switchRead);           //This prints on the results Serial Monitor
 
                    if (switchRead == 1) {
-                   digitalWrite(ledPin, HIGH);
+                   digitalWrite(ledPin, HIGH);           //LED will turn ON when button is pushed down
 
-                   }
+                   }//END 1st IF
                    if (switchRead == 0) {
-                   digitalWrite(ledPin, LOW);
+                   digitalWrite(ledPin, LOW);           //LED will turn OFF when button is released
 
-                   }
-                 }//END
+                   }//END 2nd IF
+                 }//END CODE
