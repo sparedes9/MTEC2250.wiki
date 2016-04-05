@@ -1,3 +1,5 @@
+[HOME](https://github.com/sparedes9/MTEC2250/wiki)
+
 Ideas:
 
 I) To create a mini educational game
