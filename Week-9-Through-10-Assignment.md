@@ -70,3 +70,49 @@ CODE: <b>LED & BUTTON PRESS</b>
 RESULT:
 
 ![LED Light On](https://github.com/sparedes9/MTEC2250/blob/master/LED_Btn.jpg)
+<b>______________________________________________________________________________</b>
+CODE: <b>LED & BUTTON PRESS x2</b>
+
+                const int ledPin = 13;
+                const int ledPin2 = 12;
+                const int switchPin = 2;
+                int switchRead = 0;
+                boolean pressing = false;
+                int counter = 0;
+
+                void setup() {
+                // put your setup code here, to run once:
+                   pinMode(ledPin, OUTPUT);
+                   pinMode(switchPin, INPUT);
+                   Serial.begin(9600);                    //Serial read will begin at 9600 BAUD
+                }
+
+                void loop() {
+                //put your main code here, to run repeatedly:
+                //digitalWrite(ledPin, HIGH);            //Begin with the LED ON automatically
+                switchRead = digitalRead(switchPin);
+
+                //Serial.println(switchRead);           //This prints on the results Serial Monitor
+
+                if (switchRead == 1) {
+                   pressing = true;
+                }
+
+                if (switchRead == 0 && pressing == true) {
+                   pressing = false;
+                   counter++;
+                   Serial.println(counter);
+                }
+
+                if (counter == 1) {
+                   digitalWrite(ledPin, HIGH);
+                   digitalWrite(ledPin2, LOW);
+                } else if (counter == 2) {
+                   digitalWrite(ledPin, LOW);
+                   digitalWrite(ledPin2, HIGH);
+                } else {
+                   counter = 0;
+                   digitalWrite(ledPin, LOW);
+                   digitalWrite(ledPin2, LOW);
+                   }//END IF-ELSE
+                }//END CODE
