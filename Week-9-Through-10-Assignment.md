@@ -1,5 +1,8 @@
 [HOME](https://github.com/sparedes9/MTEC2250/wiki)
 
+<b>LED Light On</b>
+![LED Light On](https://github.com/sparedes9/MTEC2250/blob/master/LightOn.jpg)
+
 CODE: <b>LED STOP LIGHT</b>
 
                 int delayTime = 500;
@@ -30,7 +33,10 @@ CODE: <b>LED STOP LIGHT</b>
                    delay(delayTime);
 
                }//END CODE
+RESULT:
 
+![LED Light On](https://github.com/sparedes9/MTEC2250/blob/master/StopLightLED.jpg)
+<b>_____________________________________________________________________________________________________________</b>
 CODE: <b>LED & BUTTON PRESS</b>
 
 
@@ -60,3 +66,7 @@ CODE: <b>LED & BUTTON PRESS</b>
 
                    }//END 2nd IF
                  }//END CODE
+
+RESULT:
+
+![LED Light On](https://github.com/sparedes9/MTEC2250/blob/master/LED_Btn.jpg)
