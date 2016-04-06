@@ -36,7 +36,7 @@ CODE: <b>LED STOP LIGHT</b>
 RESULT:
 
 ![LED Light On](https://github.com/sparedes9/MTEC2250/blob/master/StopLightLED.jpg)
-<b>_____________________________________________________________________________________________________________</b>
+<b>______________________________________________________________________________</b>
 CODE: <b>LED & BUTTON PRESS</b>
 
 
