@@ -1,3 +1,7 @@
 [HOME](https://github.com/sparedes9/MTEC2250/wiki)
 
-3D MODELING
+3D MODELING: <b>SIDES & BUTTONS</b>
+
+![3D Sides](https://github.com/sparedes9/MTEC2250/blob/master/3D_Sides.jpg)
+
+![3D Buttons ](https://github.com/sparedes9/MTEC2250/blob/master/Button.jpg)
