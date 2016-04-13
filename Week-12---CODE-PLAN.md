@@ -15,7 +15,7 @@
 
     What Happens:
 	Touch Screen
-           Tap in desired Password
+        Tap in desired Password
   	    Box unlocks
 	Push A Button
 	    (Any Side)Play sound
