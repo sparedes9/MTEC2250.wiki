@@ -10,7 +10,7 @@
         Duration between 3 to 10 seconds
 
     Components:
-	4 Buttons
+	    4 Buttons
         1 Touchscreen
 
     What Happens:
