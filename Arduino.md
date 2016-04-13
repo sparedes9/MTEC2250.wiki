@@ -1,1 +1,1 @@
-. . .
+Went over some Arduino Basics for a "Refresher"
