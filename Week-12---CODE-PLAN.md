@@ -1,3 +1,5 @@
+[HOME](https://github.com/sparedes9/MTEC2250/wiki)
+
     CODE PLAN:
     How-To (For Adult):
         Tap on Code/Pin, to unlock the box
