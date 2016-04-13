@@ -1,29 +1,25 @@
 [HOME](https://github.com/sparedes9/MTEC2250/wiki)
 
-int ledPin = 3;
-int switchPin = 2;
-int switchRead = 0;
-int mode = 0;
+      int ledPin = 3;
+      int switchPin = 2;
+      int switchRead = 0;
+      int mode = 0;
+      boolean pressing = false;
 
-boolean pressing = false;
+      //Mode 2 Variables
+      int counter = 0;
+      long pMillis = 0;
+      int interval = 10;
+      boolean flipFlop = false;
+ 
+      void setup() {
+      // put your setup code here, to run once:
+         pinMode(ledPin, OUTPUT);
+         pinMode(switchPin, INPUT);
+         Serial.begin(9600);
+      }
 
-//Mode 2 Variables
-int counter = 0;
-
-long pMillis = 0;
-
-int interval = 10;
-
-boolean flipFlop = false;
-
-void setup() {
-  // put your setup code here, to run once:
-  pinMode(ledPin, OUTPUT);
-  pinMode(switchPin, INPUT);
-  Serial.begin(9600);
-}
-
-void loop() {
+      void loop() {
 
   switchRead = digitalRead(switchPin);
   //Serial.println(switchRead);
