@@ -15,10 +15,10 @@
 
     What Happens:
 	Touch Screen
-            Tap in desired Password
+           Tap in desired Password
   	    Box unlocks
 	Push A Button
 	    (Any Side)Play sound
-	(In bewtween sound)
-	    Play new sound from Start and disable previous sound from playing
+	(In between sound)
+	    Play new sound from Start and disable(RESET) previous sound from playing
 		Lock remains locked
