@@ -2,6 +2,7 @@
 
 * Image of actual wiring
 
+Before writing any coding, you will need to add some files from [here](https://github.com/Seeed-Studio/Touch_Screen_Driver) and [there](https://github.com/Seeed-Studio/TFT_Touch_Shield_V2) to the Arduino/libraries
 <h4><b>Arduino CODE: "TouchScreen Paint"</b></h4>
 
         #include <stdint.h>
