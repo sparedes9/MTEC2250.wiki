@@ -1,8 +1,7 @@
 <h2>TOUCH SHIELD TUTORIAL</h2>
 
-* Image of actual wiring
+Before writing any coding, you will need to add some files from [here](https://github.com/Seeed-Studio/Touch_Screen_Driver) and [there](https://github.com/Seeed-Studio/TFT_Touch_Shield_V2) to the ../Arduino/libraries
 
-Before writing any coding, you will need to add some files from [here](https://github.com/Seeed-Studio/Touch_Screen_Driver) and [there](https://github.com/Seeed-Studio/TFT_Touch_Shield_V2) to the Arduino/libraries
 <h4><b>Arduino CODE: "TouchScreen Paint"</b></h4>
 
         #include <stdint.h>
@@ -49,3 +48,17 @@ Before writing any coding, you will need to add some files from [here](https://g
           Tft.fillCircle(p.x,p.y,2,color);
         }
       }//END CODE
+
+After uploading the files to the libraries and restarting Arduino software and putting in the above code, here is how its would appear:
+
+![onDraw](https://github.com/sparedes9/MTEC2250/blob/master/TouchDraw.jpg)
+
+You can use a stylus or your fingers to draw onto the screen.
+
+Here is how it looks with stylus and finger:
+
+![onWrite](https://github.com/sparedes9/MTEC2250/blob/master/TouchWrite.jpg)
+
+To Reset it, simply press the button on the bottom of Touch Shield.
+
+![onReset](https://github.com/sparedes9/MTEC2250/blob/master/TouchReset.jpg)
