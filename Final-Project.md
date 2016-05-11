@@ -286,3 +286,4 @@ int frequency(char note)
 =========================================================================
 CODE FOR PLAYING SOUND WITH BUTTONS AND LED LIGHTS:
 
+[[Link](https://learn.sparkfun.com/tutorials/sik-experiment-guide-for-arduino---v32/experiment-16-simon-says)]
