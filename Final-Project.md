@@ -307,8 +307,8 @@ CODE FOR BUTTON & SOUND PLAY:
          byte wait_for_button(void)
          {
          long startTime = millis(); // Remember the time we started the this loop
-
-         while ( (millis() - startTime) < ENTRY_TIME_LIMIT) // Loop until too much time has passed
+         // Loop
+         while ( (millis() - startTime) < ENTRY_TIME_LIMIT)  
          {
          byte button = checkButton();
 
