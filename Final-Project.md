@@ -117,17 +117,17 @@ CODE FOR BUTTON & SOUND PLAY:
      #define BUZZER2  7
 
      // Define game parameters
-     #define ROUNDS_TO_WIN      13 //Number of rounds to succesfully remember before you win. 13 is do-able.
-     #define ENTRY_TIME_LIMIT   3000 //Amount of time to press a button before game times out. 3000ms = 3 sec
+     #define ROUNDS_TO_WIN      13
+     #define ENTRY_TIME_LIMIT   3000
 
      #define MODE_MEMORY  0
      #define MODE_BATTLE  1
      #define MODE_BEEGEES 2
 
      // Game state variables
-     byte gameMode = MODE_MEMORY; //By default, let's play the memory game
-     byte gameBoard[32]; //Contains the combination of buttons as we advance
-     byte gameRound = 0; //Counts the number of succesful rounds the player has made it through
+     byte gameMode = MODE_MEMORY;
+     byte gameBoard[32];
+     byte gameRound = 0;
 
      void setup()
      {
@@ -146,7 +146,7 @@ CODE FOR BUTTON & SOUND PLAY:
         pinMode(BUZZER2, OUTPUT);
 
       //Mode checking
-        gameMode = MODE_MEMORY; // By default, we're going to play the memory game
+        gameMode = MODE_MEMORY;
 
       // Check to see if the lower right button is pressed
         if (checkButton() == CHOICE_YELLOW) play_beegees();
@@ -172,10 +172,10 @@ CODE FOR BUTTON & SOUND PLAY:
 
      void loop()
         {
-        attractMode(); // Blink lights while waiting for user to press a button
+        attractMode();
 
       // Indicate the start of game play
-        setLEDs(CHOICE_RED | CHOICE_GREEN | CHOICE_BLUE | CHOICE_YELLOW); // Turn all LEDs on
+        setLEDs(CHOICE_RED | CHOICE_GREEN | CHOICE_BLUE | CHOICE_YELLOW);
         delay(1000);
         setLEDs(CHOICE_OFF); // Turn off LEDs
         delay(250);
@@ -207,8 +207,8 @@ CODE FOR BUTTON & SOUND PLAY:
 
          while (gameRound < ROUNDS_TO_WIN) 
          {
-              add_to_moves(); // Add a button to the current moves, then play them back
-              playMoves(); // Play back the current game board
+              add_to_moves();
+              playMoves();
 
       // Then require the player to repeat the sequence.
          for (byte currentMove = 0 ; currentMove < gameRound ; currentMove++)
@@ -216,7 +216,7 @@ CODE FOR BUTTON & SOUND PLAY:
               byte choice = wait_for_button(); // See what button the user presses
               if (choice == 0) return false; // If wait timed out, player loses
 
-              if (choice != gameBoard[currentMove]) return false; // If the choice is incorect, player loses
+              if (choice != gameBoard[currentMove]) return false;
          }
 
          delay(1000); // Player was correct, delay before playing moves
@@ -228,6 +228,7 @@ CODE FOR BUTTON & SOUND PLAY:
       // A player begins by pressing a button then handing it to the other player
       // That player repeats the button and adds one, then passes back.
       // This function returns when someone loses
+
          boolean play_battle(void)
          {
          gameRound = 0; // Reset the game frame back to one frame
@@ -244,9 +245,9 @@ CODE FOR BUTTON & SOUND PLAY:
 
          if (choice == 0) return false; // If wait timed out, player loses.
 
-         if (choice != gameBoard[currentMove]) return false; // If the choice is incorect, player loses.
+         if (choice != gameBoard[currentMove]) return false;
          }
-         delay(100); // Give the user an extra 100ms to hand the game to the other player
+         delay(100);
          }
 
          return true; // We should never get here
@@ -275,7 +276,7 @@ CODE FOR BUTTON & SOUND PLAY:
          else if(newButton == 2) newButton = CHOICE_BLUE;
          else if(newButton == 3) newButton = CHOICE_YELLOW;
 
-         gameBoard[gameRound++] = newButton; // Add this new button to the game array
+         gameBoard[gameRound++] = newButton;
          }
 
       //................................................
@@ -306,7 +307,7 @@ CODE FOR BUTTON & SOUND PLAY:
 
          byte wait_for_button(void)
          {
-         long startTime = millis(); // Remember the time we started the this loop
+         long startTime = millis();
          // Loop
          while ( (millis() - startTime) < ENTRY_TIME_LIMIT)  
          {
@@ -314,9 +315,9 @@ CODE FOR BUTTON & SOUND PLAY:
 
               if (button != CHOICE_NONE)
          { 
-         toner(button, 150); // Play the button the user just pressed
-         while(checkButton() != CHOICE_NONE) ;  // Now let's wait for user to release button
-         delay(10); // This helps with debouncing and accidental double taps
+         toner(button, 150);
+         while(checkButton() != CHOICE_NONE) ;
+         delay(10);
 
          return button;
              }
@@ -395,7 +396,6 @@ CODE FOR BUTTON & SOUND PLAY:
         }
 
       // Play the winner sound
-      // This is just a unique (annoying) sound we came up with, there is no magic to it
          void winner_sound(void)
          {
       // Toggle the buzzer at various speeds
@@ -461,10 +461,9 @@ CODE FOR BUTTON & SOUND PLAY:
              NOTE_D4, 0, NOTE_E4, 0, NOTE_G4, 0, NOTE_A4, 0, NOTE_C5, 0};
 
          int noteDuration = 115;
-         int LEDnumber = 0; // Keeps track of which LED we are on during the beegees loop
+         int LEDnumber = 0;
 
       // Do nothing but play bad beegees music
-      // This function is activated when user holds bottom right button during power up
          void play_beegees()
          {
              setLEDs(CHOICE_YELLOW);
@@ -475,14 +474,12 @@ CODE FOR BUTTON & SOUND PLAY:
              delay(1000); // Wait a second before playing song
              digitalWrite(BUZZER1, LOW);
 
-             while(checkButton() == CHOICE_NONE) //Play song until you press a button
+             while(checkButton() == CHOICE_NONE)
          {
-      // iterate over the notes of the melody:
             for (int thisNote = 0; thisNote < 32; thisNote++) {
             changeLED();
             tone(BUZZER2, melody[thisNote],noteDuration);
-      // to distinguish the notes, set a minimum time between them.
-      // the note's duration + 30% seems to work well:
+
             int pauseBetweenNotes = noteDuration * 1.30;
             delay(pauseBetweenNotes);
       // stop the tone playing:
