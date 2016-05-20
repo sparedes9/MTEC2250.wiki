@@ -195,7 +195,7 @@ CODE FOR BUTTON & SOUND PLAY:
            }
         }
 
-      //....................................................
+      //................................................
       //The following functions are related to game play only
 
       // Play the regular memory game
@@ -304,218 +304,200 @@ CODE FOR BUTTON & SOUND PLAY:
                  digitalWrite(LED_YELLOW, LOW);
              }
 
-        byte wait_for_button(void)
-        {
-        long startTime = millis(); // Remember the time we started the this loop
+         byte wait_for_button(void)
+         {
+         long startTime = millis(); // Remember the time we started the this loop
 
-        while ( (millis() - startTime) < ENTRY_TIME_LIMIT) // Loop until too much time has passed
-        {
-        byte button = checkButton();
+         while ( (millis() - startTime) < ENTRY_TIME_LIMIT) // Loop until too much time has passed
+         {
+         byte button = checkButton();
 
-             if (button != CHOICE_NONE)
-        { 
-        toner(button, 150); // Play the button the user just pressed
+              if (button != CHOICE_NONE)
+         { 
+         toner(button, 150); // Play the button the user just pressed
+         while(checkButton() != CHOICE_NONE) ;  // Now let's wait for user to release button
+         delay(10); // This helps with debouncing and accidental double taps
 
-        while(checkButton() != CHOICE_NONE) ;  // Now let's wait for user to release button
+         return button;
+             }
+           }
+         return CHOICE_NONE; // If we get here, we've timed out!
+         }
 
-        delay(10); // This helps with debouncing and accidental double taps
+      // Returns a '1' bit in the position corresponding to CHOICE_RED, CHOICE_GREEN, etc.
+         byte checkButton(void)
+         {
+         if (digitalRead(BUTTON_RED) == 0) return(CHOICE_RED); 
+         else if (digitalRead(BUTTON_GREEN) == 0) return(CHOICE_GREEN); 
+         else if (digitalRead(BUTTON_BLUE) == 0) return(CHOICE_BLUE); 
+         else if (digitalRead(BUTTON_YELLOW) == 0) return(CHOICE_YELLOW);
 
-        return button;
-            }
-          }
-        return CHOICE_NONE; // If we get here, we've timed out!
+         return(CHOICE_NONE); // If no button is pressed, return none
+         }
+
+      // Light an LED and play tone
+      // Red, upper left:     440Hz - 2.272ms - 1.136ms pulse
+      // Green, upper right:  880Hz - 1.136ms - 0.568ms pulse
+      // Blue, lower left:    587.33Hz - 1.702ms - 0.851ms pulse
+      // Yellow, lower right: 784Hz - 1.276ms - 0.638ms pulse
+         void toner(byte which, int buzz_length_ms)
+         {
+         setLEDs(which); //Turn on a given LED
+
+      //Play the sound associated with the given LED
+         switch(which) 
+         {
+         case CHOICE_RED:
+         buzz_sound(buzz_length_ms, 1136); 
+         break;
+         case CHOICE_GREEN:
+         buzz_sound(buzz_length_ms, 568); 
+         break;
+         case CHOICE_BLUE:
+         buzz_sound(buzz_length_ms, 851); 
+         break;
+         case CHOICE_YELLOW:
+         buzz_sound(buzz_length_ms, 638); 
+         break;
+         }
+
+         setLEDs(CHOICE_OFF); // Turn off all LEDs
+       }
+
+         void buzz_sound(int buzz_length_ms, int buzz_delay_us)
+       {
+         long buzz_length_us = buzz_length_ms * (long)1000;
+         while (buzz_length_us > (buzz_delay_us * 2))
+       {
+         buzz_length_us -= buzz_delay_us * 2; //Decrease the remaining play time
+
+            digitalWrite(BUZZER1, LOW);
+            digitalWrite(BUZZER2, HIGH);
+            delayMicroseconds(buzz_delay_us);
+
+            digitalWrite(BUZZER1, HIGH);
+            digitalWrite(BUZZER2, LOW);
+            delayMicroseconds(buzz_delay_us);
+           }
+       }
+
+      // Play the winner sound and lights
+         void play_winner(void)
+       {
+            setLEDs(CHOICE_GREEN | CHOICE_BLUE);
+            winner_sound();
+            setLEDs(CHOICE_RED | CHOICE_YELLOW);
+            winner_sound();
+            setLEDs(CHOICE_GREEN | CHOICE_BLUE);
+            winner_sound();
+            setLEDs(CHOICE_RED | CHOICE_YELLOW);
+            winner_sound();
         }
 
-// Returns a '1' bit in the position corresponding to CHOICE_RED, CHOICE_GREEN, etc.
-byte checkButton(void)
-{
-  if (digitalRead(BUTTON_RED) == 0) return(CHOICE_RED); 
-  else if (digitalRead(BUTTON_GREEN) == 0) return(CHOICE_GREEN); 
-  else if (digitalRead(BUTTON_BLUE) == 0) return(CHOICE_BLUE); 
-  else if (digitalRead(BUTTON_YELLOW) == 0) return(CHOICE_YELLOW);
+      // Play the winner sound
+      // This is just a unique (annoying) sound we came up with, there is no magic to it
+         void winner_sound(void)
+         {
+      // Toggle the buzzer at various speeds
+            for (byte x = 250 ; x > 70 ; x--)
+            {
+            for (byte y = 0 ; y < 3 ; y++)
+            {
+               digitalWrite(BUZZER2, HIGH);
+               digitalWrite(BUZZER1, LOW);
+               delayMicroseconds(x);
 
-  return(CHOICE_NONE); // If no button is pressed, return none
-}
+               digitalWrite(BUZZER2, LOW);
+               digitalWrite(BUZZER1, HIGH);
+               delayMicroseconds(x);
+                    }
+                }
+            }
 
-// Light an LED and play tone
-// Red, upper left:     440Hz - 2.272ms - 1.136ms pulse
-// Green, upper right:  880Hz - 1.136ms - 0.568ms pulse
-// Blue, lower left:    587.33Hz - 1.702ms - 0.851ms pulse
-// Yellow, lower right: 784Hz - 1.276ms - 0.638ms pulse
-void toner(byte which, int buzz_length_ms)
-{
-  setLEDs(which); //Turn on a given LED
+      // Play the loser sound/lights
+         void play_loser(void)
+         {
+               setLEDs(CHOICE_RED | CHOICE_GREEN);
+               buzz_sound(255, 1500);
 
-  //Play the sound associated with the given LED
-  switch(which) 
-  {
-  case CHOICE_RED:
-    buzz_sound(buzz_length_ms, 1136); 
-    break;
-  case CHOICE_GREEN:
-    buzz_sound(buzz_length_ms, 568); 
-    break;
-  case CHOICE_BLUE:
-    buzz_sound(buzz_length_ms, 851); 
-    break;
-  case CHOICE_YELLOW:
-    buzz_sound(buzz_length_ms, 638); 
-    break;
-  }
+               setLEDs(CHOICE_BLUE | CHOICE_YELLOW);
+               buzz_sound(255, 1500);
 
-  setLEDs(CHOICE_OFF); // Turn off all LEDs
-}
+               setLEDs(CHOICE_RED | CHOICE_GREEN);
+               buzz_sound(255, 1500);
 
-// Toggle buzzer every buzz_delay_us, for a duration of buzz_length_ms.
-void buzz_sound(int buzz_length_ms, int buzz_delay_us)
-{
-  // Convert total play time from milliseconds to microseconds
-  long buzz_length_us = buzz_length_ms * (long)1000;
+               setLEDs(CHOICE_BLUE | CHOICE_YELLOW);
+               buzz_sound(255, 1500);
+         }
 
-  // Loop until the remaining play time is less than a single buzz_delay_us
-  while (buzz_length_us > (buzz_delay_us * 2))
-  {
-    buzz_length_us -= buzz_delay_us * 2; //Decrease the remaining play time
+      // Show an "attract mode" display while waiting for user to press button.
+         void attractMode(void)
+         {
+               while(1) 
+         {
+               setLEDs(CHOICE_RED);
+               delay(100);
+         if (checkButton() != CHOICE_NONE) return;
+            setLEDs(CHOICE_BLUE);
+            delay(100);
+         if (checkButton() != CHOICE_NONE) return;
+            setLEDs(CHOICE_GREEN);
+            delay(100);
+         if (checkButton() != CHOICE_NONE) return;
+            setLEDs(CHOICE_YELLOW);
+            delay(100);
+         if (checkButton() != CHOICE_NONE) return;
+               }
+         }
 
-    // Toggle the buzzer at various speeds
-    digitalWrite(BUZZER1, LOW);
-    digitalWrite(BUZZER2, HIGH);
-    delayMicroseconds(buzz_delay_us);
+      //................................................
+      // The following functions are related to Beegees Easter Egg only
 
-    digitalWrite(BUZZER1, HIGH);
-    digitalWrite(BUZZER2, LOW);
-    delayMicroseconds(buzz_delay_us);
-  }
-}
+      // Notes in the melody. Each note is about an 1/8th note, "0"s are rests.
+         int melody[] = {
+             NOTE_G4, NOTE_A4, 0, NOTE_C5, 0, 0, NOTE_G4, 0, 0, 0,
+             NOTE_E4, 0, NOTE_D4, NOTE_E4, NOTE_G4, 0,
+             NOTE_D4, NOTE_E4, 0, NOTE_G4, 0, 0,
+             NOTE_D4, 0, NOTE_E4, 0, NOTE_G4, 0, NOTE_A4, 0, NOTE_C5, 0};
 
-// Play the winner sound and lights
-void play_winner(void)
-{
-  setLEDs(CHOICE_GREEN | CHOICE_BLUE);
-  winner_sound();
-  setLEDs(CHOICE_RED | CHOICE_YELLOW);
-  winner_sound();
-  setLEDs(CHOICE_GREEN | CHOICE_BLUE);
-  winner_sound();
-  setLEDs(CHOICE_RED | CHOICE_YELLOW);
-  winner_sound();
-}
+         int noteDuration = 115;
+         int LEDnumber = 0; // Keeps track of which LED we are on during the beegees loop
 
-// Play the winner sound
-// This is just a unique (annoying) sound we came up with, there is no magic to it
-void winner_sound(void)
-{
-  // Toggle the buzzer at various speeds
-  for (byte x = 250 ; x > 70 ; x--)
-  {
-    for (byte y = 0 ; y < 3 ; y++)
-    {
-      digitalWrite(BUZZER2, HIGH);
-      digitalWrite(BUZZER1, LOW);
-      delayMicroseconds(x);
+      // Do nothing but play bad beegees music
+      // This function is activated when user holds bottom right button during power up
+         void play_beegees()
+         {
+             setLEDs(CHOICE_YELLOW);
+             toner(CHOICE_YELLOW, 150);
+             setLEDs(CHOICE_RED | CHOICE_GREEN | CHOICE_BLUE);
+             while(checkButton() != CHOICE_NONE) ;
+             setLEDs(CHOICE_NONE); // Turn off LEDs
+             delay(1000); // Wait a second before playing song
+             digitalWrite(BUZZER1, LOW);
 
-      digitalWrite(BUZZER2, LOW);
-      digitalWrite(BUZZER1, HIGH);
-      delayMicroseconds(x);
-    }
-  }
-}
-
-// Play the loser sound/lights
-void play_loser(void)
-{
-  setLEDs(CHOICE_RED | CHOICE_GREEN);
-  buzz_sound(255, 1500);
-
-  setLEDs(CHOICE_BLUE | CHOICE_YELLOW);
-  buzz_sound(255, 1500);
-
-  setLEDs(CHOICE_RED | CHOICE_GREEN);
-  buzz_sound(255, 1500);
-
-  setLEDs(CHOICE_BLUE | CHOICE_YELLOW);
-  buzz_sound(255, 1500);
-}
-
-// Show an "attract mode" display while waiting for user to press button.
-void attractMode(void)
-{
-  while(1) 
-  {
-    setLEDs(CHOICE_RED);
-    delay(100);
-    if (checkButton() != CHOICE_NONE) return;
-
-    setLEDs(CHOICE_BLUE);
-    delay(100);
-    if (checkButton() != CHOICE_NONE) return;
-
-    setLEDs(CHOICE_GREEN);
-    delay(100);
-    if (checkButton() != CHOICE_NONE) return;
-
-    setLEDs(CHOICE_YELLOW);
-    delay(100);
-    if (checkButton() != CHOICE_NONE) return;
-  }
-}
-
-//-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
-// The following functions are related to Beegees Easter Egg only
-
-// Notes in the melody. Each note is about an 1/8th note, "0"s are rests.
-int melody[] = {
-  NOTE_G4, NOTE_A4, 0, NOTE_C5, 0, 0, NOTE_G4, 0, 0, 0,
-  NOTE_E4, 0, NOTE_D4, NOTE_E4, NOTE_G4, 0,
-  NOTE_D4, NOTE_E4, 0, NOTE_G4, 0, 0,
-  NOTE_D4, 0, NOTE_E4, 0, NOTE_G4, 0, NOTE_A4, 0, NOTE_C5, 0};
-
-int noteDuration = 115; // This essentially sets the tempo, 115 is just about right for a disco groove :)
-int LEDnumber = 0; // Keeps track of which LED we are on during the beegees loop
-
-// Do nothing but play bad beegees music
-// This function is activated when user holds bottom right button during power up
-void play_beegees()
-{
-  //Turn on the bottom right (yellow) LED
-  setLEDs(CHOICE_YELLOW);
-  toner(CHOICE_YELLOW, 150);
-
-  setLEDs(CHOICE_RED | CHOICE_GREEN | CHOICE_BLUE); // Turn on the other LEDs until you release button
-
-  while(checkButton() != CHOICE_NONE) ; // Wait for user to stop pressing button
-
-  setLEDs(CHOICE_NONE); // Turn off LEDs
-
-  delay(1000); // Wait a second before playing song
-
-  digitalWrite(BUZZER1, LOW); // setup the "BUZZER1" side of the buzzer to stay low, while we play the tone on the other pin.
-
-  while(checkButton() == CHOICE_NONE) //Play song until you press a button
-  {
-    // iterate over the notes of the melody:
-    for (int thisNote = 0; thisNote < 32; thisNote++) {
-      changeLED();
-      tone(BUZZER2, melody[thisNote],noteDuration);
+             while(checkButton() == CHOICE_NONE) //Play song until you press a button
+         {
+      // iterate over the notes of the melody:
+            for (int thisNote = 0; thisNote < 32; thisNote++) {
+            changeLED();
+            tone(BUZZER2, melody[thisNote],noteDuration);
       // to distinguish the notes, set a minimum time between them.
       // the note's duration + 30% seems to work well:
-      int pauseBetweenNotes = noteDuration * 1.30;
-      delay(pauseBetweenNotes);
+            int pauseBetweenNotes = noteDuration * 1.30;
+            delay(pauseBetweenNotes);
       // stop the tone playing:
-      noTone(BUZZER2);
-    }
-  }
-}
+            noTone(BUZZER2);
+               }
+            }
+         }
+         void changeLED(void)
+         {
+            setLEDs(1 << LEDnumber); // Change the LED
+            LEDnumber++; // Goto the next LED
+         if(LEDnumber > 3) LEDnumber = 0; // Wrap the counter if needed
+         }//END CODE
+==========================================================================
+WIRING:
 
-// Each time this function is called the board moves to the next LED
-void changeLED(void)
-{
-  setLEDs(1 << LEDnumber); // Change the LED
-
-  LEDnumber++; // Goto the next LED
-  if(LEDnumber > 3) LEDnumber = 0; // Wrap the counter if needed
-}//END CODE
-=====================================================================`
-LINK TO PAGE FOR WIRING:`
-
-[[Wiring](https://learn.sparkfun.com/tutorials/sik-experiment-guide-for-arduino---v32/experiment-16-simon-says)]`
+==========================================================================
+RESULT:
