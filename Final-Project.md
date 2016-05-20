@@ -1,3 +1,5 @@
+[HOME](https://github.com/sparedes9/MTEC2250/wiki)
+
 ==========================================================================
 WIRING:
 ![Draft Drawing](https://github.com/sparedes9/MTEC2250/blob/master/Simon-Says-Wiring.png)
