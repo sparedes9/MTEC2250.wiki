@@ -1,6 +1,6 @@
 [HOME](https://github.com/sparedes9/MTEC2250/wiki)
 
-3D MODELING: <b>SIDES & BUTTONS</b>
+3D MODELING: <b>SIDES, BUTTONS, BASE & FRONT AND BACK PIECES</b>
 
 ![3D Sides](https://github.com/sparedes9/MTEC2250/blob/master/3D_Sides.jpg)
 
