@@ -2,6 +2,8 @@
 
 <h2>TOUCH SHIELD TUTORIAL</h2>
 
+[COMPLETE PROJECT](https://github.com/sparedes9/MTEC2250/wiki/Final-Project)
+
 Before writing any coding, you will need to add some files from [here](https://github.com/Seeed-Studio/Touch_Screen_Driver) and [there](https://github.com/Seeed-Studio/TFT_Touch_Shield_V2) to the ../Arduino/libraries
 
 <h4><b>Arduino CODE: "TouchScreen Paint"</b></h4>
