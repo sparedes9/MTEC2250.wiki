@@ -23,3 +23,5 @@
 [[Week 13 - TUTORIAL](https://github.com/sparedes9/MTEC2250/wiki/Week-13-Assignment)]
 
 [[FINAL PROJECT](https://github.com/sparedes9/MTEC2250/wiki/Final-Project)]
+
+<b>Hope you enjoyed my journey into making this prototype Jewelry Box!</b
