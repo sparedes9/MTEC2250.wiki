@@ -3,11 +3,12 @@
 [TOUCHSCREEN](https://github.com/sparedes9/MTEC2250/wiki/Week-13-Assignment) CODING
 
 ==========================================================================
-WIRING:
+<b>WIRING:</b>
 ![Draft Drawing](https://github.com/sparedes9/MTEC2250/blob/master/Simon-Says-Wiring.png)
 ==========================================================================
-RESULT:
- This is the box with the wires inside and somewhat connected (but not to all components)
+<b>RESULT:</b>
+
+This is the box with the wires inside and somewhat connected (but not to all components)
 ![Wires](https://github.com/sparedes9/MTEC2250/blob/master/4.jpg)
 Here is where you plug in the USB Power Cord.
 ![Power Port](https://github.com/sparedes9/MTEC2250/blob/master/2.jpg)
