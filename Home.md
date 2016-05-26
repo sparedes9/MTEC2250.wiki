@@ -1,4 +1,6 @@
-Welcome to the MTEC2250 wiki!
+<h1>Welcome to the MTEC2250 wiki of SPRING 2016!</h1>
+
+<h3>Make your way through each link and view the process of how I began and ended prototype for an "Adult (Child Proof) Jewelry Box"</h3>
 
 [[Ideas](https://github.com/sparedes9/MTEC2250/wiki/Ideas)]
 
