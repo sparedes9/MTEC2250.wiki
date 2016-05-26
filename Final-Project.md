@@ -7,6 +7,15 @@ WIRING:
 ![Draft Drawing](https://github.com/sparedes9/MTEC2250/blob/master/Simon-Says-Wiring.png)
 ==========================================================================
 RESULT:
+ This is the box with the wires inside and somewhat connected (but not to all components)
+![Wires](https://github.com/sparedes9/MTEC2250/blob/master/4.jpg)
+Here is where you plug in the USB Power Cord.
+![Power Port](https://github.com/sparedes9/MTEC2250/blob/master/2.jpg)
+After Plugging in all of the lights to the wires (except the buttons), here is how it looks on 1 side.
+![Light Up](https://github.com/sparedes9/MTEC2250/blob/master/3.jpg)
+Finally, placed the lid and Touch shield to the top of the box and connected to a portable charger for external power.
+![Final Plug-In](https://github.com/sparedes9/MTEC2250/blob/master/1.jpg)
+(NOTE: The Touch shield is not plugged to a arduino board due to the quantity being 1, and the Touch screen is to be programmed to touch a code in and open the 2nd half of the top lid!)
 
 ==========================================================================
 CODE FOR BUTTON & SOUND PLAY:
