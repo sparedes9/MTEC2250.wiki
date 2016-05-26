@@ -1,6 +1,6 @@
 [HOME](https://github.com/sparedes9/MTEC2250/wiki)
 
-<b>ANALOG</b> 
+<b>ANALOG CODING</b> 
 
       int ledPin = 3;
       int switchPin = 2;
