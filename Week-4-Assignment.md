@@ -1,7 +1,6 @@
 [HOME](https://github.com/sparedes9/MTEC2250/wiki)
 
-<b>Prototypes</b>
+<b>My Prototypes in:</b>
 
-[Clay](https://github.com/sparedes9/MTEC2250/blob/master/Clay_Prototype.jpg)
-
-[Paper](https://github.com/sparedes9/MTEC2250/blob/master/Paper_Prototype.jpg)
+* [Clay Form](https://github.com/sparedes9/MTEC2250/blob/master/Clay_Prototype.jpg)
+* [Paper Form](https://github.com/sparedes9/MTEC2250/blob/master/Paper_Prototype.jpg)
